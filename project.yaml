@@ -1,0 +1,34 @@
+name: OneMoreCustomer
+canvasWidth: 1280
+canvasHeight: 720
+scalingMode: letterbox
+textureStrategy: none
+maxAnisotropy: 4
+vulkanUploadBudgetMiB: 32
+vsync: true
+windowMode: windowed
+windowWidth: 1280
+windowHeight: 720
+windowResizable: true
+windowTitle: One More Customer
+assetsDir: assets
+luaDir: lua
+scriptDirs:
+  - scripts
+  - scripts/core
+  - scripts/components
+  - scripts/managers
+  - scripts/controllers
+physics3D: false
+startSceneId: 100
+loading:
+  asyncLoading: false
+scenes:
+  - filepath: scenes/MainMenu.scene
+  - filepath: scenes/NightOwlStore.scene
+  - filepath: scenes/HUD.scene
+  - filepath: scenes/DialogueUI.scene
+  - filepath: scenes/InventoryUI.scene
+  - filepath: scenes/SecurityMonitorUI.scene
+  - filepath: scenes/PauseSettingsUI.scene
+  - filepath: scenes/EndingUI.scene

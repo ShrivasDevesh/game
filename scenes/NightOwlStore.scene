@@ -1,0 +1,242 @@
+id: 101
+name: NightOwlStore
+scene:
+  backgroundColor: [0.015, 0.02, 0.035, 1]
+  shadowQuality: low
+  clusteredLighting: false
+  computeSkinning: false
+  meshLodEnabled: false
+  meshLodThreshold: 1
+  depthPrepassEnabled: false
+  lightState: on
+  globalIlluminationIntensity: 0.1
+  globalIlluminationColor: [1, 1, 1]
+  skyLightingIntensity: 1
+  skyLightingColor: [1, 1, 1]
+  ambientLight2DIntensity: 0.18
+  ambientLight2DColor: [0.22, 0.27, 0.38]
+  shadow2DQuality: low
+  gtaoEnabled: false
+  gtaoRadius: 0.5
+  gtaoIntensity: 1
+  gtaoThinOccluders: 1
+  gtaoHalfResolution: false
+  ssrEnabled: false
+  ssrMaxDistance: 8
+  ssrThickness: 0.5
+  ssrMaxSteps: 48
+  ssrIntensity: 1
+  ssrBlur: 0
+  bloomEnabled: false
+  bloomThreshold: 0.8
+  bloomKnee: 0.5
+  bloomIntensity: 1
+  bloomRadius: 0.7
+  hdrEnabled: false
+  exposure: 1
+  gtaoFilterPath: auto
+  bloomFilterPath: auto
+  toneMapping: none
+  gravity2D: [0, -980]
+  gravity3D: [0, -9.81, 0]
+  fixedResolutionEnabled: true
+  fixedResolutionWidth: 640
+  fixedResolutionHeight: 360
+  fixedResolutionFilter: nearest
+  enableUIEvents: not_set
+sceneType: scene_2d
+mainCamera: 1001
+visibilityInherited: true
+maxValues:
+  maxSubmeshes: 0
+  maxTilemapTilesRect: 0
+  maxTilemapTiles: 0
+  maxExternalBuffers: 0
+  maxSpriteFrames: 0
+  maxContainerBoxes: 0
+  maxBones: 0
+  maxShapes2D: 0
+  maxShapePoints2D: 0
+  maxShapes3D: 0
+  maxShapeVertices3D: 0
+  maxShapeIndices3D: 0
+shaderKeys:
+  - type: blit
+  - type: bloomdown
+  - type: bloomup
+  - type: tonemap
+  - type: bloomdowncompute
+  - type: bloomdowncompute
+    properties: 1
+childScenes:
+  - id: 102
+    startActive: true
+  - id: 103
+    startActive: false
+  - id: 104
+    startActive: false
+  - id: 105
+    startActive: false
+  - id: 106
+    startActive: false
+  - id: 107
+    startActive: false
+cppScripts:
+  - path: scripts/controllers/PlayerController.cpp
+    headerPath: scripts/controllers/PlayerController.h
+    className: PlayerController
+    properties:
+      - name: walkSpeed
+        isPtr: false
+      - name: cameraSmooth
+        isPtr: false
+  - path: scripts/controllers/StoreSceneController.cpp
+    headerPath: scripts/controllers/StoreSceneController.h
+    className: StoreSceneController
+entities:
+  - type: Entity
+    entity: 1001
+    name: MainCamera
+    components:
+      transform:
+        position: [870, 0, 1]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      camera:
+        type: camera_perspective
+        target: [870, 0, 0]
+        up: [0, 1, 0]
+        leftClip: 0
+        rightClip: 640
+        bottomClip: 0
+        topClip: 360
+        yfov: 0.75
+        aspect: 1
+        nearClip: -10
+        farClip: 100
+        renderToTexture: false
+        transparentSort: false
+        depthTest: true
+        snapToPixel: true
+        snapTransformsToPixel: true
+        useTarget: false
+        autoResize: false
+        framebufferWidth: 512
+        framebufferHeight: 512
+        framebufferFilter: linear
+  - type: Entity
+    entity: 1002
+    name: Alex
+    components:
+      transform:
+        position: [1190, 64, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      script:
+        scripts:
+          - type: cpp
+            path: scripts/controllers/PlayerController.cpp
+            headerPath: scripts/controllers/PlayerController.h
+            className: PlayerController
+            enabled: true
+            properties:
+              - name: walkSpeed
+                displayName: Walk Speed
+                type: Float
+                value: 128
+                defaultValue: 128
+              - name: cameraSmooth
+                displayName: Camera Smooth Speed
+                type: Float
+                value: 7.5
+                defaultValue: 7.5
+      body2d:
+        type: dynamic
+        affectedByWind: false
+        windDrag: 1
+        windLift: 0
+        windWake: false
+        numShapes: 0
+        shapes: ~
+  - type: Entity
+    entity: 1003
+    name: StoreDirector
+    components:
+      transform:
+        position: [0, 0, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      script:
+        scripts:
+          - type: cpp
+            path: scripts/controllers/StoreSceneController.cpp
+            headerPath: scripts/controllers/StoreSceneController.h
+            className: StoreSceneController
+            enabled: true
+  - type: Entity
+    entity: 1004
+    name: AmbientControllers
+    components:
+      transform:
+        position: [0, 0, 0]
+        rotation: [1, 0, 0, 0]
+        scale: [1, 1, 1]
+        worldPosition: [0, 0, 0]
+        worldRotation: [1, 0, 0, 0]
+        worldScale: [1, 1, 1]
+        localMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        modelMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        normalMatrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        visible: true
+        billboardRotation: [1, 0, 0, 0]
+        billboard: false
+        fakeBillboard: false
+        cylindricalBillboard: false
+      script:
+        scripts:
+          - type: lua
+            path: ambient/RainController.lua
+            className: RainController
+            enabled: true
+          - type: lua
+            path: ambient/NeonFlicker.lua
+            className: NeonFlicker
+            enabled: true
+          - type: lua
+            path: ambient/WallClockLogic.lua
+            className: WallClockLogic
+            enabled: true
+shaderKeysHash: ""

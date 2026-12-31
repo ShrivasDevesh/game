@@ -1,0 +1,12 @@
+.doriax/
+.vscode/
+.trash/
+build/
+dist/
+CMakeLists.txt
+CMakeUserPresets.json
+.clangd
+.luarc.json
+AGENTS.md
+UserSettings.xml
+*.log
